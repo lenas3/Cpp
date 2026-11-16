@@ -5,6 +5,13 @@ PhoneBook::PhoneBook()
     _nbContacts = 0;
     _index = 0;
 }
+
+int isValidIndex(std::string str)
+{
+    if (str.length() != 1 || str[0] < '0' || str[0] > '7')
+        return 0;
+    return (1);
+}
 int PhoneBook::getNbContacts(void) const
 {
     return _nbContacts;
@@ -12,7 +19,6 @@ int PhoneBook::getNbContacts(void) const
 
 // TODO: asagida tekrar eden yapiya ayri fonksiyon düsün
 // FIX: name == " " dedigim icin birden fazla boslugu kabul ediyo, tüm girdiyi dolasip kontrol etmem lazim
-
 void PhoneBook::displayAdd(void)
 {
     std::string name;
@@ -58,6 +64,7 @@ void PhoneBook::displayAdd(void)
     if(_nbContacts < 8) _nbContacts++;
     std::cout << "Contact Added! Returning to selection menu..." << std::endl;
     std::cout << "---------------------------------------------" << std::endl;
+    return ;
 }
 
 std::string PhoneBook::fixLength(std::string word)
@@ -86,9 +93,10 @@ void PhoneBook::displayContacts(void)
     {
         std::cout << "No contacts saved yet!" << std::endl;
         return ;
+        // FIX: return ettikten sonra welcomea geri dönmesi lazim
     }
     std::cout << "--- Saved Contacts ---" << std::endl;
-    while (i < _nbContacts && _nbContacts > 0)
+    while (i < _nbContacts && _nbContacts > 0 )
     {
         name = _contacts[i].getName();
         lastName = _contacts[i].getLastName();
@@ -104,33 +112,33 @@ void PhoneBook::displayContacts(void)
     }
 }
 
-/*
-Welcome! Select one of these: ADD, SEARCH or EXIT?
-
-ADD
-You're about to add a new contact to the phonebook.
-Please enter your name: 
-Please enter your name:
-
--> SEARCH secip tekrar ADD secince tekrar iki kez printledi
-*/
-
 void PhoneBook::displaySearch(void)
 {
-    int i = 0;
-    displayContacts();
-    while(i < 0 || i > _nbContacts)
+    std::string input;
+    int index = 0;
+    displayContacts(); // FIX: contact'taki kişi sayısını alıp ondan az bir index girilmesi ve yazdırılması lazım, eger olmayan bir index girilirse hata verip welcome'a geri dön.
+    std::cout << "Enter an index: " << std::endl;
+    getline(std::cin, input, '\n');
+    if(std::cin.eof()) 
+        return ;
+    if(!isValidIndex(input))
+    {
+        index = input[0] - '0';
+        if(index < _nbContacts)
+            return ;
+    }
+    while(index > _nbContacts)
     {
         std::cout << "Invalid index!" << std::endl << "Enter an index: " << std::endl;
-        std::cin >> i;
+        std::cin >> input;
         if(std::cin.eof())  return;
     }
-    std::cout << "Enter an index: " << std::endl;
-    std::cin >> i;
     if(std::cin.eof())  return;
-    std::cout << std::setw(10) << i << "|" << std::setw(10) << _contacts[i].getName() << "|" << std::setw(10) << _contacts[i].getLastName();
-    std::cout  << "|" << std::setw(10) << _contacts[i].getNickName() << "|" << std::setw(10) << _contacts[i].getPhoneNum() << "|" << std::setw(10) << _contacts[i].getDarkestSecret() << std::endl;
+    std::cout << std::setw(10) << index << "|" << std::setw(10) << _contacts[index].getName() << "|" << std::setw(10) << _contacts[index].getLastName();
+    std::cout  << "|" << std::setw(10) << _contacts[index].getNickName() << "|" << std::setw(10) << _contacts[index].getPhoneNum() << "|" << std::setw(10) << _contacts[index].getDarkestSecret() << std::endl;
+    return ;
 }
+// FIX: search indexi bastıktan sonra tekrar welcome cümlesini yazip cikiyo, onu düzelt
 
 /*
 FIX: 
@@ -143,10 +151,11 @@ terminate called after throwing an instance of 'std::bad_alloc'
   what():  std::bad_alloc
 zsh: IOT instruction (core dumped)  ./a.out
 
+bunu vali index olmadığında hata dmndürerek düzelt
 */
 void PhoneBook::displayExit(void)
 {
-
+ // PROGRAMDAN CIKMASI LAZİM
 }
 
 int main()
@@ -173,7 +182,7 @@ int main()
         if(input == "EXIT")
             ptr.displayExit();
         std::cout << "Welcome! Select one of these: ADD, SEARCH or EXIT?" << std::endl;
-        std::cin >> input;
+        getline(std::cin, input, '\n');
     }
 }
 

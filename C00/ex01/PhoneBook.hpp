@@ -10,16 +10,16 @@ class PhoneBook
 {
     public:
         int getNbContacts(void) const;  //bunu public yaptım çünkü dönen değerine mainden erişmem lazim
-        void displayAdd(void);
-        void displaySearch(void);
-        void displayExit(void);
+        int displayAdd(void);
+        int displaySearch(void);
+        int displayExit(void);
 
         PhoneBook(void);
         ~PhoneBook(void);
 
     private:
         Contact _contacts[8];
-        void displayContacts(void);
+        int displayContacts(void);
         std::string fixLength(std::string word);
         int _nbContacts;
         int _index;

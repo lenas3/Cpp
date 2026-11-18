@@ -12,13 +12,29 @@ int isValidIndex(std::string str)
         return 0;
     return (1);
 }
+
+int isWhitespace(std::string str)
+{
+    int i = 0;
+    if(isspace(str[i]))
+        return 1;
+    while(str[i])
+    {
+        if(!isalpha(str[i]) && str[i] != ' ')
+            return 1;
+        if(str[i] == ' ' && str[i+1] == ' ')
+            return 1;
+        i++;
+    }
+    return 0;
+}
+
 int PhoneBook::getNbContacts(void) const
 {
     return _nbContacts;
 }
 
 // TODO: asagida tekrar eden yapiya ayri fonksiyon düsün
-// FIX: name == " " dedigim icin birden fazla boslugu kabul ediyo, tüm girdiyi dolasip kontrol etmem lazim
 int PhoneBook::displayAdd(void)
 {
     std::string name;
@@ -28,31 +44,30 @@ int PhoneBook::displayAdd(void)
     std::string secret;
     
     std::cout << "You're about to add a new contact to the phonebook." << std::endl;
-    while(name.empty() || name == " " || name == "\t" || name == "\n") {
+    while(name.empty() || isWhitespace(name) || name == "\t" || name == "\n") {
         std::cout << "Please enter your name: " << std::endl;
         getline(std::cin, name, '\n'); 
         if(std::cin.eof()) return 1;
     }
-    while(lastName.empty() || lastName == " " || lastName == "\t" || lastName == "\n" ) {
+    while(lastName.empty() || isWhitespace(lastName) || lastName == "\t" || lastName == "\n" ) {
         std::cout << "Please enter your last name: " << std::endl;
         getline(std::cin, lastName, '\n'); 
         if(std::cin.eof()) return 1;
     }
-    while(nick.empty()  || nick == " " || nick == "\t" || nick == "\n") {
+    while(nick.empty()  || isWhitespace(nick) || nick == "\t" || nick == "\n") {
         std::cout << "Please enter your nickname: " << std::endl;
         getline(std::cin, nick, '\n'); 
         if(std::cin.eof()) return 1;
     }
-    while(phoneNum.empty() || phoneNum == " " || phoneNum == "\t" || phoneNum == "\n" ) {
+    while(phoneNum.empty() || isdigit(phoneNum[0]) == 0 || phoneNum == "\t" || phoneNum == "\n" ) {
         std::cout << "Please enter your phone number: " << std::endl;
         getline(std::cin, phoneNum, '\n');
         if(std::cin.eof()) return 1;
     }
-    while(secret.empty() || secret == " " || secret == "\t" || secret == "\n" ) {
+    while(secret.empty() || isWhitespace(secret) || secret == "\t" || secret == "\n" ) {
         std::cout << "Give us your darkest secret: " << std::endl;
         getline(std::cin, secret, '\n');
         if(std::cin.eof()) return 1;
-
     }   
     _contacts[_index].setName(name);
     _contacts[_index].setLastName(lastName);
@@ -73,14 +88,13 @@ std::string PhoneBook::fixLength(std::string word)
     std::string dup;
     while(word[i] && i < 9)
     {
-        dup += word[i]; //bu word[i]'yi dup[i]'nin sonuna eklemek için kullnaılan bi kullanım
+        dup += word[i];
         i++;
     }
     dup += '.';
     return (dup);
 }
 
-// FIX: bos kalan contact bilgisi hata vermiyo
 int PhoneBook::displayContacts(void)
 {
     int i = 0;
@@ -114,7 +128,8 @@ int PhoneBook::displaySearch(void)
 {
     std::string input;
     int index = 0;
-    displayContacts();
+    while(displayContacts() == 1)
+        return 0;
     std::cout << "Enter an index: " << std::endl;
     getline(std::cin, input, '\n');
     if(std::cin.eof())  return 1;
@@ -132,8 +147,12 @@ int PhoneBook::displaySearch(void)
     }
     if(std::cin.eof())  
         return 1;
-    std::cout << std::setw(10) << index << "|" << std::setw(10) << _contacts[index].getName() << "|" << std::setw(10) << _contacts[index].getLastName();
-    std::cout  << "|" << std::setw(10) << _contacts[index].getNickName() << "|" << std::setw(10) << _contacts[index].getPhoneNum() << "|" << std::setw(10) << _contacts[index].getDarkestSecret() << std::endl;
+    std::cout << "Index: " << index << std::endl;
+    std::cout << "Name: " << _contacts[index].getName() << std::endl; 
+    std::cout << "Last Name: " << _contacts[index].getLastName() << std::endl;
+    std::cout << "Nickname: " << _contacts[index].getNickName() << std::endl;
+    std::cout << "Phone Number: "<< _contacts[index].getPhoneNum() << std::endl;
+    std::cout << "Darkest Secret: " << _contacts[index].getDarkestSecret() << std::endl;
     return 0;
 }
 
@@ -166,7 +185,4 @@ PhoneBook::~PhoneBook()
 {
     //destructor
 }
-
-
-//FIX: cok fazla invalidden indexten sonra valid bir sey girince basmadi, invalid dedi ama anlık bi sey miydi bilmiorum kontrol et
  

@@ -91,7 +91,6 @@ int PhoneBook::displayContacts(void)
     {
         std::cout << "No contacts saved yet!" << std::endl;
         return 1;
-        // FIX: return ettikten sonra welcomea geri dönmesi lazim
     }
     std::cout << "--- Saved Contacts ---" << std::endl;
     while (i < _nbContacts && _nbContacts > 0 )
@@ -115,21 +114,21 @@ int PhoneBook::displaySearch(void)
 {
     std::string input;
     int index = 0;
-    displayContacts(); // FIX: contact'taki kişi sayısını alıp ondan az bir index girilmesi ve yazdırılması lazım, eger olmayan bir index girilirse hata verip welcome'a geri dön.
+    displayContacts();
     std::cout << "Enter an index: " << std::endl;
     getline(std::cin, input, '\n');
     if(std::cin.eof())  return 1;
     if(isValidIndex(input))
     {
         index = input[0] - '0';
-        if(index > _nbContacts)
-            return 1;
-    }
-    while(index >= _nbContacts)
-    {
-        std::cout << "Invalid index!" << std::endl << "Enter an index: " << std::endl;
-        getline(std::cin, input, '\n');
-        if(std::cin.eof())  return 1;
+        while(index > _nbContacts || index >= _nbContacts)
+        {
+            std::cout << "number of contacts: " << _nbContacts << std::endl;
+            std::cout << "Invalid index!" << std::endl << "Enter an index: " << std::endl;
+            getline(std::cin, input, '\n');
+            index = input[0] - '0';
+            if(std::cin.eof())  return 1;
+        }
     }
     if(std::cin.eof())  
         return 1;
@@ -169,6 +168,5 @@ PhoneBook::~PhoneBook()
 }
 
 
-//FIX: artik SEARCH indedexi iot jatasi vermiyo ama olmayan bi index girince 0. indexi yazdriyp
 //FIX: cok fazla invalidden indexten sonra valid bir sey girince basmadi, invalid dedi ama anlık bi sey miydi bilmiorum kontrol et
  

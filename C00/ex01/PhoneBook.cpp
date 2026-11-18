@@ -6,11 +6,16 @@ PhoneBook::PhoneBook()
     _index = 0;
 }
 
-int isValidIndex(std::string str)
+int isValidInput(std::string str)
 {
-    if (str.length() != 1 || str[0] < '0' || str[0] > '7')
-        return 0;
-    return (1);
+    int i = 0;
+    while(str[i])
+    {
+        if(!isdigit(str[i]) || str[i] == ' ' || str[i] == '\t' || str[i] == '\n')
+            return 1;
+        i++;
+    }
+    return 0;
 }
 
 int isWhitespace(std::string str)
@@ -34,7 +39,6 @@ int PhoneBook::getNbContacts(void) const
     return _nbContacts;
 }
 
-// TODO: asagida tekrar eden yapiya ayri fonksiyon düsün
 int PhoneBook::displayAdd(void)
 {
     std::string name;
@@ -133,17 +137,20 @@ int PhoneBook::displaySearch(void)
     std::cout << "Enter an index: " << std::endl;
     getline(std::cin, input, '\n');
     if(std::cin.eof())  return 1;
-    if(isValidIndex(input))
+    while(isValidInput(input) == 1)
     {
+        std::cout << "Invalid index!" << std::endl << "Enter an index: " << std::endl;
+        getline(std::cin, input, '\n');
         index = input[0] - '0';
-        while(index > _nbContacts || index >= _nbContacts)
-        {
-            std::cout << "number of contacts: " << _nbContacts << std::endl;
-            std::cout << "Invalid index!" << std::endl << "Enter an index: " << std::endl;
-            getline(std::cin, input, '\n');
-            index = input[0] - '0';
-            if(std::cin.eof())  return 1;
-        }
+        if(std::cin.eof())  return 1;
+    }
+    index = input[0] - '0';
+    while(index > _nbContacts || index >= _nbContacts)
+    {
+        std::cout << "Invalid index!" << std::endl << "Enter an index: " << std::endl;
+        getline(std::cin, input, '\n');
+        index = input[0] - '0';
+        if(std::cin.eof())  return 1;
     }
     if(std::cin.eof())  
         return 1;
@@ -183,6 +190,5 @@ int main()
 
 PhoneBook::~PhoneBook()
 {
-    //destructor
+    std::cout << "exiting..." << std::endl;
 }
- 

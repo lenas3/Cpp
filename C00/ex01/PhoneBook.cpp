@@ -1,5 +1,13 @@
 #include "PhoneBook.hpp"
 
+/*
+ FIX:
+ - isWhitespace alanları saedece harf ve tek boşlukla sınırlandırıyor ama
+aslında alanların yalnızca boş olmaması yeterli.
+ - displaySearch boş indeksi -48 olarak kabul edip dizi sınırları dışına
+çıkıyor. Tekrar girişte biçim doğrulaması yapılmıyor ve çok basamaklı
+girdide yalnızca ilk basamak kullanılıyor.
+ */
 PhoneBook::PhoneBook()
 {
     _nbContacts = 0;

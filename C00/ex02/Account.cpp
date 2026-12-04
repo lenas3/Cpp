@@ -23,7 +23,7 @@ Account::Account( int initial_deposit ):
     std::cout <<"index:" << _accountIndex << ";amount:" << _amount << ";created" << std::endl;
 }
 
-int	Account::getNbAccounts( void ) // _nbAccounts, o ana kadar oluşturulmuş olan toplam account nesnesisayısını tutuyor.
+int	Account::getNbAccounts( void )
 {
     return Account::_nbAccounts; 
 }
@@ -82,8 +82,14 @@ int		Account::checkAmount(   void ) const
 }
 void Account::_displayTimestamp( void )
 {
-    // FIX: Unix saniyesi yazdırılıyo istenen zaman damgası YYYYMMDD_HHMMSS biçiminde olmalı. kontrol et
-    std::cout << "[" << std::time(NULL) << "]" ;
+    std::time_t now;
+    std::tm* loctime;
+    char        buff[32];
+
+    now = std::time(NULL);
+    loctime = std::localtime(&now);
+    std::strftime(buff, sizeof(buff), "[%Y%m%d_%H%M%S] ", loctime);
+    std::cout << buff; 
 }
 
 Account::~Account(void)

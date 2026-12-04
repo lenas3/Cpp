@@ -16,30 +16,29 @@ PhoneBook::PhoneBook()
 
 int isValidInput(std::string str)
 {
-    int i = 0;
-    while(str[i])
+    size_t i = 0;
+    if (str.empty())
+        return 1;
+    while (i < str.size())
     {
-        if(!isdigit(str[i]) || str[i] == ' ' || str[i] == '\t' || str[i] == '\n')
+        if (!std::isdigit(str[i]))
             return 1;
         i++;
     }
     return 0;
 }
 
-int isWhitespace(std::string str)
+int isEmpty(const std::string &str)
 {
-    int i = 0;
-    if(isspace(str[i]))
-        return 1;
-    while(str[i])
+    size_t i = 0;
+
+    while (i < str.size())
     {
-        if(!isalpha(str[i]) && str[i] != ' ')
-            return 1;
-        if(str[i] == ' ' && str[i+1] == ' ')
-            return 1;
+        if (str[i] != ' ' && str[i] != '\t')
+            return 0;
         i++;
     }
-    return 0;
+    return 1;
 }
 
 int PhoneBook::getNbContacts(void) const
@@ -56,17 +55,17 @@ int PhoneBook::displayAdd(void)
     std::string secret;
     
     std::cout << "You're about to add a new contact to the phonebook." << std::endl;
-    while(name.empty() || isWhitespace(name) || name == "\t" || name == "\n") {
+    while(name.empty() || isEmpty(name) || name == "\t" || name == "\n") {
         std::cout << "Please enter your name: " << std::endl;
         getline(std::cin, name, '\n'); 
         if(std::cin.eof()) return 1;
     }
-    while(lastName.empty() || isWhitespace(lastName) || lastName == "\t" || lastName == "\n" ) {
+    while(lastName.empty() || isEmpty(lastName) || lastName == "\t" || lastName == "\n" ) {
         std::cout << "Please enter your last name: " << std::endl;
         getline(std::cin, lastName, '\n'); 
         if(std::cin.eof()) return 1;
     }
-    while(nick.empty()  || isWhitespace(nick) || nick == "\t" || nick == "\n") {
+    while(nick.empty()  || isEmpty(nick) || nick == "\t" || nick == "\n") {
         std::cout << "Please enter your nickname: " << std::endl;
         getline(std::cin, nick, '\n'); 
         if(std::cin.eof()) return 1;
@@ -76,7 +75,7 @@ int PhoneBook::displayAdd(void)
         getline(std::cin, phoneNum, '\n');
         if(std::cin.eof()) return 1;
     }
-    while(secret.empty() || isWhitespace(secret) || secret == "\t" || secret == "\n" ) {
+    while(secret.empty() || isEmpty(secret) || secret == "\t" || secret == "\n" ) {
         std::cout << "Give us your darkest secret: " << std::endl;
         getline(std::cin, secret, '\n');
         if(std::cin.eof()) return 1;
